@@ -1,0 +1,43 @@
+{
+  "name": "clickprobe",
+  "version": "0.1.0",
+  "description": "Find dead, broken, and inaccessible interactions in web apps before users do.",
+  "type": "module",
+  "bin": {
+    "clickprobe": "dist/cli.js"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.js.map",
+    "dist/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "demo": "node examples/server.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:ci": "npm run check && npm test",
+    "prepublishOnly": "npm run test:ci && npm run build"
+  },
+  "keywords": [
+    "playwright",
+    "ui-testing",
+    "web-testing",
+    "accessibility",
+    "vibe-coding",
+    "smoke-test"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

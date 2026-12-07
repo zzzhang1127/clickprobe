@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickProbe demo</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#0b0d10; color:#f5f7fa; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(circle at 20% 10%,#203148,#0b0d10 45%); }
+    main { width:min(720px,calc(100% - 32px)); background:#14181e; border:1px solid #2d3640; border-radius:24px; padding:32px; box-shadow:0 30px 80px #0008; }
+    h1 { margin:0; font-size:clamp(36px,8vw,72px); letter-spacing:-.05em; }
+    p { color:#aab6c2; line-height:1.6; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    button, [role=button] { border:0; border-radius:999px; padding:12px 18px; font:inherit; font-weight:750; cursor:pointer; background:#edf3f9; color:#101419; }
+    button.secondary { background:#26303a; color:#e7edf3; }
+    button.danger { background:#3b2025; color:#ffb7c0; }
+    #mouse-only { background:#26303a; color:#e7edf3; }
+    #mouse-only.activated { background:#315f43; color:#c9f7d7; }
+    [role=dialog] { margin-top:24px; border:1px solid #427bb4; background:#13263a; border-radius:16px; padding:18px; }
+    #panel { margin-top:24px; color:#9fdbb2; }
+  </style>
+</head>
+<body>
+  <main>
+    <div>Interactive fixture</div>
+    <h1>Seven controls.<br>Five outcomes.</h1>
+    <p>This page intentionally contains working, pointer-only, dead, broken, and safely skipped controls so ClickProbe can prove its classifications.</p>
+    <div class="actions">
+      <button id="working">Open details</button>
+      <button id="toggle" class="secondary" aria-expanded="false">Toggle panel</button>
+      <div id="mouse-only" role="button" tabindex="0">Mouse only</div>
+      <button id="dead" class="secondary">Do absolutely nothing</button>
+      <button id="broken" class="secondary">Run broken action</button>
+      <button id="delete" class="danger">Delete account</button>
+      <form><button id="save" type="submit">Save changes</button></form>
+    </div>
+    <div id="panel" hidden>Panel content is visible now.</div>
+  </main>
+  <script>
+    document.querySelector('#working').addEventListener('click', () => {
+      const dialog = document.createElement('div');
+      dialog.setAttribute('role', 'dialog');
+      dialog.textContent = 'The details panel opened successfully.';
+      document.querySelector('main').append(dialog);
+    });
+    document.querySelector('#toggle').addEventListener('click', event => {
+      const button = event.currentTarget;
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+      document.querySelector('#panel').hidden = open;
+    });
+    document.querySelector('#mouse-only').addEventListener('click', event => {
+      event.currentTarget.classList.add('activated');
+    });
+    document.querySelector('#broken').addEventListener('click', () => {
+      throw new Error('The demo interaction failed intentionally.');
+    });
+  </script>
+</body>
+</html>
